@@ -345,6 +345,11 @@ spec:
             successThreshold: {{ .readinessProbe.successThreshold | default 1 }}
           {{- end }}
 
+          {{- if .lifecycle }}
+          lifecycle:
+            {{- toYaml .lifecycle | nindent 12 }}
+          {{- end }}
+
           {{- if .resources }}
           resources:
             {{- if .resources.requests }}
