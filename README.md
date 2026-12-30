@@ -199,6 +199,22 @@ services:
         protocol: TCP
 ```
 
+### Exemplo: esperar antes de parar
+
+O item de `deployment.containers` aceita `lifecycle`, opcional e copiado como está para o manifesto. Com a espera, o pod
+antigo continua atendendo enquanto o cluster deixa de mandar pedidos para ele. Ela conta dentro dos 30 s que o Kubernetes
+dá para o pod parar.
+
+```yaml
+deployment:
+  containers:
+    - name: my-app
+      lifecycle:
+        preStop:
+          sleep:
+            seconds: 10
+```
+
 ---
 
 ## Desenvolvimento
